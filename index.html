@@ -438,7 +438,7 @@
                                         <th class="py-3 px-3 font-bold">Họ và tên</th>
                                         <th class="py-3 px-3 font-bold">Giới tính / NS</th>
                                         <th class="py-3 px-3 font-bold">Cấp đai hiện tại &raquo; Dự thi</th>
-                                        <th class="py-3 px-3 font-bold">Thời gian & Địa điểm</th>
+                                        <th class="py-3 px-3 font-bold">Thời gian thi</th>
                                         <th class="py-3 px-3 font-bold">Lệ phí (Bấm đổi nhanh)</th>
                                         <th class="py-3 px-3 font-bold text-right">Thao tác</th>
                                     </tr>
@@ -455,27 +455,27 @@
                         <!-- Cột trái: Logo & Thông tin kỳ thi -->
                         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
                             <h3 class="font-bold text-navy-900 flex items-center gap-2 border-b pb-2.5">
-                                <i class="fa-solid fa-shield text-tkdred-600"></i>
-                                <span>Logo CLB & Thông tin kỳ thi</span>
+                                <i class="fa-solid fa-image text-orange-500"></i>
+                                <span>Logo CLB Vĩ Hồ & Thông tin kỳ thi</span>
                             </h3>
 
-                            <!-- Tải lên Logo hoặc dán URL -->
-                            <div class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 space-y-3">
-                                <div class="flex items-center gap-4">
-                                    <div class="w-24 h-24 rounded-xl bg-checkerboard border-2 border-slate-200 flex items-center justify-center p-2 shrink-0">
-                                        <img id="admin-logo-preview" src="" alt="Logo Preview" class="w-full h-full object-contain hidden">
-                                        <span id="admin-logo-placeholder" class="text-xs text-slate-500 font-semibold text-center px-1 bg-white/80 rounded py-0.5">Mặc định</span>
+                            <!-- Khu vực tải Logo CLB -->
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                                <div class="flex items-center gap-3.5">
+                                    <div class="w-20 h-20 rounded-xl bg-checkerboard border border-slate-300 flex items-center justify-center overflow-hidden p-1.5 shrink-0">
+                                        <img id="admin-logo-preview" src="" alt="Preview Logo" class="w-full h-full object-contain hidden">
+                                        <span id="admin-logo-placeholder" class="text-[11px] font-bold text-slate-400 text-center leading-tight">Chưa có<br>Logo</span>
                                     </div>
-                                    <div class="space-y-2 flex-1">
-                                        <p class="text-xs text-slate-600 font-medium">Tải ảnh Logo xóa nền (PNG/WebP) từ máy tính hoặc dán link ảnh URL — hiển thị to, không cắt khung tròn</p>
+                                    <div class="space-y-2 flex-1 min-w-0">
+                                        <p class="text-xs font-bold text-slate-700">Logo CLB (Khuyên dùng ảnh PNG xóa nền)</p>
                                         <div class="flex flex-wrap gap-2">
-                                            <label class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold cursor-pointer transition inline-flex items-center gap-1.5">
+                                            <label class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 transition">
                                                 <i class="fa-solid fa-upload"></i>
                                                 <span>Tải ảnh lên</span>
                                                 <input type="file" id="logo-file-input" accept="image/*" class="hidden">
                                             </label>
-                                            <button type="button" id="btn-remove-logo" class="px-3 py-1.5 rounded-lg border border-red-200 text-tkdred-600 hover:bg-red-50 text-xs font-bold transition">
-                                                Khôi phục mặc định
+                                            <button type="button" id="btn-remove-logo" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-tkdred-600 border border-red-200 text-xs font-bold transition">
+                                                Xóa Logo
                                             </button>
                                         </div>
                                     </div>
@@ -507,24 +507,28 @@
                             </div>
                         </div>
 
-                        <!-- Cột phải: Thời gian/Địa điểm mặc định & Mật khẩu -->
+                        <!-- Cột phải: Địa điểm thi chung, Thời gian mặc định & Mật khẩu -->
                         <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
                             <h3 class="font-bold text-navy-900 flex items-center gap-2 border-b pb-2.5">
-                                <i class="fa-solid fa-clock text-blue-600"></i>
-                                <span>Thời gian & Địa điểm thi mặc định</span>
+                                <i class="fa-solid fa-location-dot text-tkdred-600"></i>
+                                <span>Địa điểm thi chung & Thời gian mặc định</span>
                             </h3>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Thời gian thi mặc định</label>
-                                <input type="text" id="setting-default-time" placeholder="VD: 07:30 - Chủ Nhật, 20/12/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 outline-none">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Địa điểm thi chung (Áp dụng cho toàn bộ võ sinh)</label>
+                                <input type="text" id="setting-default-location" placeholder="VD: Nhà Thi Đấu TP. Thủ Đức (Số 26 Chương Dương)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 outline-none">
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Địa điểm thi mặc định</label>
-                                <input type="text" id="setting-default-location" placeholder="VD: Nhà Thi Đấu Quận Tân Bình, TP.HCM" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 outline-none">
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Link Google Maps địa điểm thi (Tùy chọn)</label>
+                                <input type="url" id="setting-default-map-url" placeholder="https://maps.app.goo.gl/... (Để trống = tự tìm theo địa chỉ)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Thời gian thi mặc định</label>
+                                <input type="text" id="setting-default-time" placeholder="VD: 08:00 - Chủ Nhật, 20/12/2026" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-navy-800 outline-none">
                             </div>
                             <button type="button" id="btn-apply-defaults-all" class="w-full py-2.5 px-4 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-800 text-xs font-bold flex items-center justify-center gap-2 transition">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i>
-                                <span>Áp dụng Giờ & Địa điểm mặc định cho võ sinh còn trống</span>
+                                <span>Áp dụng Thời gian thi mặc định cho võ sinh chưa có giờ thi</span>
                             </button>
 
                             <div class="pt-3 border-t border-slate-100">
@@ -711,10 +715,6 @@
                         </select>
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Địa điểm thi</label>
-                        <input type="text" id="sf-location" placeholder="Để trống = dùng mặc định" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:border-navy-800 outline-none">
-                    </div>
-                    <div class="sm:col-span-2">
                         <label class="block text-xs font-bold text-slate-700 mb-1">HLV phụ trách riêng (Tùy chọn - sẽ hiển thị thêm trên danh sách HLV chung)</label>
                         <input type="text" id="sf-coach" placeholder="VD: HLV Lê Minh Tuấn - 0912 345 678 (có thể bỏ trống)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-base sm:text-sm focus:border-navy-800 outline-none">
                     </div>
@@ -836,6 +836,7 @@
                 logoBase64: "",
                 defaultTime: "08:00 - Chủ Nhật, 20/12/2026",
                 defaultLocation: "Nhà Thi Đấu TP. Thủ Đức (Số 26 Chương Dương)",
+                defaultMapUrl: "",
                 firebaseUrl: DEFAULT_FIREBASE_URL,
                 sheetCsvUrl: DEFAULT_SHEET_CSV_URL
             },
@@ -995,6 +996,17 @@
         function extractPhone(text) {
             const match = String(text || "").match(/(0|\+84)[\d\s.\-]{8,13}/);
             return match ? match[0].trim() : "";
+        }
+
+        function resolveExamMapUrl(locationText) {
+            const defaultMap = String(appData.settings.defaultMapUrl || "").trim();
+            if (/^https?:\/\//i.test(defaultMap)) return defaultMap;
+
+            const curLoc = String(locationText || "").trim();
+            if (curLoc && normalizeVietnamese(curLoc) !== "dang cap nhat") {
+                return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(curLoc)}`;
+            }
+            return "";
         }
 
         function normalizeFeeStatus(val) {
@@ -1429,7 +1441,8 @@
                 const feeStatus = normalizeFeeStatus(st.feeStatus);
                 const isPaid = feeStatus === "Đã đóng";
                 const examTime = st.examTime || appData.settings.defaultTime || "Đang cập nhật";
-                const location = st.location || appData.settings.defaultLocation || "Đang cập nhật";
+                const location = (appData.settings.defaultLocation || "").trim() || st.location || "Đang cập nhật";
+                const mapUrl = resolveExamMapUrl(location);
                 const sbdDisplay = st.sbd ? String(st.sbd).trim() : "Đang cập nhật";
 
                 return `
@@ -1518,9 +1531,16 @@
                                     <div class="w-10 h-10 rounded-xl bg-tkdred-600 text-white flex items-center justify-center shrink-0 mt-0.5">
                                         <i class="fa-solid fa-location-dot text-lg"></i>
                                     </div>
-                                    <div>
+                                    <div class="min-w-0 flex-1">
                                         <p class="text-[11px] font-extrabold uppercase tracking-wider text-tkdred-700">Địa điểm thi</p>
                                         <p class="text-sm sm:text-base font-extrabold text-navy-900 mt-0.5 leading-snug">${escapeHtml(location)}</p>
+                                        ${mapUrl ? `
+                                            <a href="${escapeHtml(mapUrl)}" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-red-50 text-tkdred-700 border border-red-200 font-bold text-xs shadow-2xs transition no-print">
+                                                <i class="fa-solid fa-map-location-dot text-tkdred-600"></i>
+                                                <span>Mở Google Maps chỉ đường</span>
+                                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i>
+                                            </a>
+                                        ` : ""}
                                     </div>
                                 </div>
                             </div>
@@ -1686,7 +1706,6 @@
                             </td>
                             <td class="py-3 px-3 text-xs text-slate-600 max-w-[220px]">
                                 <p class="font-semibold text-slate-800 truncate">${escapeHtml(st.examTime || appData.settings.defaultTime || "")}</p>
-                                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(st.location || appData.settings.defaultLocation || "")}</p>
                             </td>
                             <td class="py-3 px-3 whitespace-nowrap">
                                 <button type="button" data-action="toggle-fee" data-id="${escapeHtml(st.id)}" title="Bấm để đổi trạng thái lệ phí" class="px-3 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition cursor-pointer ${isPaid ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200 border border-emerald-300" : "bg-red-100 text-tkdred-700 hover:bg-red-200 border border-red-300"}">
@@ -1734,7 +1753,6 @@
                 document.getElementById("sf-target-belt").value = st.targetBelt || "";
                 document.getElementById("sf-time").value = st.examTime || "";
                 document.getElementById("sf-fee-status").value = normalizeFeeStatus(st.feeStatus);
-                document.getElementById("sf-location").value = st.location || "";
                 document.getElementById("sf-coach").value = st.coach || "";
             } else {
                 title.textContent = "Thêm Võ Sinh Mới";
@@ -1752,7 +1770,6 @@
                 document.getElementById("sf-target-belt").value = "Đai trắng 1 vạch (cấp 9)";
                 document.getElementById("sf-time").value = appData.settings.defaultTime || "";
                 document.getElementById("sf-fee-status").value = "Chưa đóng";
-                document.getElementById("sf-location").value = appData.settings.defaultLocation || "";
                 document.getElementById("sf-coach").value = "";
             }
 
@@ -1842,6 +1859,7 @@
             document.getElementById("setting-fuzzy-search").checked = !!s.fuzzySearch;
             document.getElementById("setting-default-time").value = s.defaultTime || "";
             document.getElementById("setting-default-location").value = s.defaultLocation || "";
+            document.getElementById("setting-default-map-url").value = s.defaultMapUrl || "";
             document.getElementById("setting-new-password").value = "";
             document.getElementById("setting-logo-url").value = (s.logoBase64 && s.logoBase64.startsWith("http")) ? s.logoBase64 : "";
             document.getElementById("cloud-firebase-url").value = s.firebaseUrl || DEFAULT_FIREBASE_URL;
@@ -1962,7 +1980,14 @@
                 }
 
                 const examTime = String(getCol("Thời gian thi", "Thoi gian thi", "Giờ thi") || appData.settings.defaultTime || "").trim();
-                const location = String(getCol("Địa điểm thi", "Dia diem thi", "Địa điểm") || appData.settings.defaultLocation || "").trim();
+                const importedLocation = String(getCol("Địa điểm thi", "Dia diem thi", "Địa điểm") || "").trim();
+                const importedMapUrl = String(getCol("Link Google Maps", "Google Maps", "Link bản đồ", "Link ban do", "Map URL", "Maps") || "").trim();
+                if (!appData.settings.defaultLocation && importedLocation) {
+                    appData.settings.defaultLocation = importedLocation;
+                }
+                if (!appData.settings.defaultMapUrl && importedMapUrl) {
+                    appData.settings.defaultMapUrl = importedMapUrl;
+                }
                 const feeStatus = normalizeFeeStatus(getCol("Lệ phí thi", "Le phi thi", "Lệ phí", "Trạng thái lệ phí"));
                 const coach = String(getCol("HLV phụ trách riêng (Tùy chọn)", "HLV hỗ trợ", "HLV", "Coach") || "").trim();
 
@@ -1975,7 +2000,6 @@
                     currentBelt,
                     targetBelt: targetBelt || "Đang cập nhật",
                     examTime,
-                    location,
                     feeStatus,
                     coach
                 });
@@ -1998,7 +2022,6 @@
                     "Cấp đai hiện tại": "Đai trắng (cấp 10)",
                     "Cấp đai dự thi": "Đai trắng 1 vạch (cấp 9)",
                     "Thời gian thi": appData.settings.defaultTime || "08:00 - Chủ Nhật, 20/12/2026",
-                    "Địa điểm thi": appData.settings.defaultLocation || "Nhà Thi Đấu TP. Thủ Đức",
                     "Lệ phí thi": "Đã đóng",
                     "HLV phụ trách riêng (Tùy chọn)": ""
                 },
@@ -2010,7 +2033,6 @@
                     "Cấp đai hiện tại": "Đai trắng 1 vạch (cấp 9)",
                     "Cấp đai dự thi": "Đai trắng 2 vạch (cấp 8)",
                     "Thời gian thi": appData.settings.defaultTime || "08:00 - Chủ Nhật, 20/12/2026",
-                    "Địa điểm thi": appData.settings.defaultLocation || "Nhà Thi Đấu TP. Thủ Đức",
                     "Lệ phí thi": "Chưa đóng",
                     "HLV phụ trách riêng (Tùy chọn)": ""
                 }
@@ -2018,8 +2040,7 @@
             const ws = XLSX.utils.json_to_sheet(sampleRows);
             ws["!cols"] = [
                 { wch: 10 }, { wch: 26 }, { wch: 10 }, { wch: 18 },
-                { wch: 25 }, { wch: 27 }, { wch: 28 }, { wch: 38 },
-                { wch: 14 }, { wch: 26 }
+                { wch: 25 }, { wch: 27 }, { wch: 28 }, { wch: 14 }, { wch: 26 }
             ];
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "DanhSachThi");
@@ -2040,15 +2061,13 @@
                 "Cấp đai hiện tại": formatBeltWithLevel(st.currentBelt),
                 "Cấp đai dự thi": formatBeltWithLevel(st.targetBelt),
                 "Thời gian thi": st.examTime || appData.settings.defaultTime || "",
-                "Địa điểm thi": st.location || appData.settings.defaultLocation || "",
                 "Lệ phí thi": normalizeFeeStatus(st.feeStatus),
                 "HLV phụ trách riêng (Tùy chọn)": st.coach || ""
             }));
             const ws = XLSX.utils.json_to_sheet(rows);
             ws["!cols"] = [
                 { wch: 10 }, { wch: 26 }, { wch: 10 }, { wch: 18 },
-                { wch: 25 }, { wch: 27 }, { wch: 28 }, { wch: 38 },
-                { wch: 14 }, { wch: 26 }
+                { wch: 25 }, { wch: 27 }, { wch: 28 }, { wch: 14 }, { wch: 26 }
             ];
             const wb = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, "DanhSachThi");
@@ -2339,7 +2358,6 @@
                     targetBelt: formatBeltWithLevel(document.getElementById("sf-target-belt").value),
                     examTime: document.getElementById("sf-time").value.trim() || appData.settings.defaultTime || "",
                     feeStatus: normalizeFeeStatus(document.getElementById("sf-fee-status").value),
-                    location: document.getElementById("sf-location").value.trim() || appData.settings.defaultLocation || "",
                     coach: document.getElementById("sf-coach").value.trim()
                 };
 
@@ -2394,15 +2412,13 @@
 
             document.getElementById("btn-apply-defaults-all").addEventListener("click", () => {
                 const defTime = document.getElementById("setting-default-time").value.trim();
-                const defLoc = document.getElementById("setting-default-location").value.trim();
                 let count = 0;
                 appData.students.forEach(st => {
                     if (!st.examTime && defTime) { st.examTime = defTime; count++; }
-                    if (!st.location && defLoc) { st.location = defLoc; count++; }
                 });
                 saveLocalData(true);
                 renderAdminTable();
-                showToast(count > 0 ? "Đã điền Giờ & Địa điểm mặc định cho các mục còn trống!" : "Tất cả võ sinh đã có sẵn Giờ & Địa điểm!", "success");
+                showToast(count > 0 ? `Đã điền thời gian thi mặc định cho ${count} võ sinh!` : "Tất cả võ sinh đã có sẵn thời gian thi!", "success");
             });
 
             document.getElementById("btn-save-settings").addEventListener("click", () => {
@@ -2411,6 +2427,7 @@
                 appData.settings.fuzzySearch = document.getElementById("setting-fuzzy-search").checked;
                 appData.settings.defaultTime = document.getElementById("setting-default-time").value.trim();
                 appData.settings.defaultLocation = document.getElementById("setting-default-location").value.trim();
+                appData.settings.defaultMapUrl = document.getElementById("setting-default-map-url").value.trim();
 
                 const newPass = document.getElementById("setting-new-password").value.trim();
                 if (newPass) {
